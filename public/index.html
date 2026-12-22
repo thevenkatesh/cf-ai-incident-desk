@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#112d2e" />
+    <title>Incident Desk · On-call workspace</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <img src="mark.svg" alt="" width="34" height="34" />
+        <strong>Incident Desk</strong>
+        <span id="mode" role="status">Connecting…</span>
+        <button id="reset" disabled>New incident</button>
+      </div>
+    </header>
+    <main>
+      <div class="title">
+        <div>
+          <span class="eyebrow">ON-CALL WORKSPACE</span>
+          <h1>Incident triage</h1>
+        </div>
+        <div class="tools">
+          <label class="phase"
+            ><span class="dot"></span
+            ><select aria-label="Incident phase" id="phase" disabled>
+              <option>Investigating</option>
+              <option>Identified</option>
+              <option>Monitoring</option>
+              <option>Resolved</option>
+            </select></label
+          >
+          <button id="export" disabled>Export notes ↓</button>
+        </div>
+      </div>
+      <div class="layout">
+        <section class="chat">
+          <div class="panel-title">
+            <h2>Conversation</h2>
+            <small id="count">0 / 24 turns</small>
+          </div>
+          <div class="stream" id="stream" tabindex="0" aria-label="Conversation history">
+            <div id="intro">
+              <div class="glyph"><img src="mark.svg" width="38" height="38" alt="" /></div>
+              <h2>What changed?</h2>
+              <p>
+                Share a symptom, metric or recent release. I’ll separate what you know from what to
+                check next.
+              </p>
+              <div class="eyebrow">TRY A SAMPLE INCIDENT</div>
+              <div id="samples"></div>
+            </div>
+            <div id="log" role="log" aria-label="Incident chat"></div>
+            <p id="waiting" hidden role="status">Preparing a response…</p>
+          </div>
+          <div id="notice" role="alert" hidden></div>
+          <form id="composer">
+            <div class="switch" role="group" aria-label="Message type">
+              <button type="button" id="evidence" aria-pressed="true">Add evidence</button>
+              <button type="button" id="question" aria-pressed="false" disabled>
+                Ask a question
+              </button>
+            </div>
+            <div class="entry">
+              <textarea
+                rows="2"
+                maxlength="1200"
+                aria-label="Message"
+                id="message"
+                placeholder="Describe what you observed…"
+                required
+              ></textarea>
+              <button id="send" disabled aria-label="Send message" title="Send message">↑</button>
+            </div>
+            <div class="hint">
+              <span>Use synthetic data only. Omit credentials and personal details.</span
+              ><small id="chars">0 / 1200</small>
+            </div>
+          </form>
+        </section>
+        <aside>
+          <section class="notes">
+            <div class="panel-title">
+              <h2>Evidence log</h2>
+              <span id="total">0</span>
+            </div>
+            <div id="timeline"></div>
+          </section>
+          <section class="drafts">
+            <h2>Incident updates</h2>
+            <p>Draft from the evidence, then review before sharing.</p>
+            <button id="handoff" disabled>Draft shift handoff <span>↗</span></button>
+            <button id="update" disabled>Draft stakeholder update <span>↗</span></button>
+          </section>
+          <p class="fine" id="info"></p>
+        </aside>
+      </div>
+    </main>
+    <dialog id="confirm">
+      <h2>Start a new incident?</h2>
+      <p>This deletes the current chat and evidence. Export your notes first if you need a copy.</p>
+      <div class="tools">
+        <button id="cancel">Cancel</button><button id="clear">Delete and start over</button>
+      </div>
+    </dialog>
+  </body>
+</html>
